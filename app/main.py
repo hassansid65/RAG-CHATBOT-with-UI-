@@ -1,4 +1,5 @@
 from fastapi import FastAPI, UploadFile, File
+from fastapi.middleware.cors import CORSMiddleware
 from app.controllers.csv_upload_controller import upload_csv
 from app.schemas.upload import UploadResponse
 from app.controllers.search_controller import search_similar_documents
@@ -9,6 +10,15 @@ from app.controllers.rag_controller import rag_chat
 from app.schemas.rag import RagRequest, RagResponse
 
 app = FastAPI(title="Milvus CSV Upload and Search API", version="1.0.0")
+
+# Add CORS middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allows all origins
+    allow_credentials=True,
+    allow_methods=["*"],  # Allows all methods
+    allow_headers=["*"],  # Allows all headers
+)
 
 @app.post("/upload-csv", response_model=UploadResponse)
 async def upload_csv_endpoint(file: UploadFile = File(...)):
